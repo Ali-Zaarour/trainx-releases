@@ -38,7 +38,7 @@ Every release on the [releases page](../../../releases/latest) has the same file
    - **Yes, and a normal connection:** `TrainX-Setup-<version>-online.exe`. It is small and downloads PostgreSQL and TrainX during the install.
    - **No, or the network is slow, filtered or behind a proxy that blocks GitHub:** `TrainX-Setup-<version>-offline.exe`. Everything is inside the one file.
 3. **Do you install more than one PC?** Take `TrainX-Setup-<version>-offline.exe` once and run it from a USB stick or a network share on each PC. It downloads nothing, so every PC gets exactly the same files.
-4. **Should TrainX use a PostgreSQL that is already there** (16, 17 or 18 on this PC or on a server)? Either setup works: on its **Database** page choose *Use PostgreSQL already installed* or *Use a PostgreSQL server on the network*. The offline setup is larger only because it carries PostgreSQL; it does not install it when you choose an existing server.
+4. **Should TrainX use a PostgreSQL that is already there** (16, 17 or 18 on this PC or on a server)? Either setup works: on its **Database** page choose *Use PostgreSQL already installed* or *Use a PostgreSQL server on the network*. The offline setup is larger only because it carries PostgreSQL; it does not install it when you choose an existing server. Either way setup keeps the PostgreSQL 18 backup tools (`pg_dump`, `pg_restore`) in the TrainX folder, because they back up every server from 16 to 18; the online setup downloads them for that, so you still see a PostgreSQL download.
 
 | Your situation | Download |
 |---|---|
@@ -134,7 +134,7 @@ Each folder shows a mark when you leave the field: green when Setup can write th
 
 Setup shows each step with a mark as it ends: check this PC, download and check PostgreSQL (online setup), install the PostgreSQL service, create the TrainX database and accounts, create the TrainX tables, save the settings, create the first administrator, install TrainX, and set up the daily backup. **Show details** lists what Setup is doing; **Show log** opens the setup log.
 
-If a step fails, Setup says why and how to fix it (see [When TrainX Setup stops with an error](#when-trainx-setup-stops-with-an-error)). After the fix, press **Retry**: it continues from the failed step. A download continues where it stopped. If you close Setup instead, it puts the PC back to how it was.
+If a step fails, Setup says why and how to fix it (see [When TrainX Setup stops with an error](#when-trainx-setup-stops-with-an-error)). After the fix, press **Retry**: it continues from the failed step. To change a choice instead (the PostgreSQL login, the database name, a folder), press **Back**: Setup takes back what it made and returns to the earlier pages with your entries kept. Back is offered until the TrainX tables are created; after that only Retry or Cancel. A download continues where it stopped. If you close Setup instead, it puts the PC back to how it was.
 
 ### 6. Finish
 
@@ -224,7 +224,7 @@ Setup names the problem and keeps the PC as it was. The setup log (`C:\ProgramDa
 | **Port … is used by another program.** | Go back and type the free port that Setup shows |
 | **PostgreSQL could not create its data folder** / **PostgreSQL started but does not answer** | Look at the setup log. Antivirus software that blocks `C:\ProgramData\TrainX\pgdata` is the usual cause; allow the folder, then **Retry** |
 | **This server is PostgreSQL … TrainX needs version 16, 17 or 18.** | Use another server, or choose **Install PostgreSQL 18 on this PC** |
-| **This server already has the account … of another TrainX.** | Remove that TrainX first, or install PostgreSQL 18 on this PC |
+| **This server already has the account … of another TrainX.** | Setup made nothing. Remove that TrainX first (or, if no TrainX uses the server, ask the database administrator to drop the accounts `trainx_app` and `trainx_owner`), or press **Back** and choose *Install PostgreSQL 18 on this PC* |
 | **The account … exists, but its password is not the one stored on this PC.** | The password was changed outside TrainX. Ask the database administrator to set it back, or remove the account and run the setup again |
 | **The database "…" exists and belongs to another program.** | Go back to **Settings** and choose another **Database name** |
 | **The account of the app may create tables; this is not safe.** | The `trainx_app` account was given more rights by hand. Ask the database administrator to take them back |
